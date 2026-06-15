@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07060a">
+  <meta name="description" content="Galaxy Tarot là một đài quan sát huyền học, nơi 22 lá Major Arcana trở thành những thiên thể để khám phá và chiêm nghiệm.">
+  <title>Galaxy Tarot | Celestial Observatory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+  <a class="skip-link" href="#app-main">Đi đến nội dung chính</a>
+
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-field" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <section class="portal" id="portal" aria-labelledby="portal-title">
+    <div class="portal-orbit orbit-a" aria-hidden="true"></div>
+    <div class="portal-orbit orbit-b" aria-hidden="true"></div>
+    <div class="portal-meta">
+      <span>GT / 00</span>
+      <span>Celestial observatory</span>
+      <span id="portal-time">--:-- ICT</span>
+    </div>
+    <div class="portal-copy">
+      <p class="eyebrow">Major Arcana / Digital ritual</p>
+      <h1 id="portal-title">
+        <span>Galaxy</span>
+        <em>Tarot</em>
+      </h1>
+      <p class="portal-intro">Không phải để đoán trước tương lai. Đây là một không gian để nhìn rõ hơn điều đang chuyển động bên trong bạn.</p>
+      <button class="portal-enter magnetic" id="enter-btn">
+        <span>Bắt đầu quan sát</span>
+        <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="portal-card-wrap" aria-hidden="true">
+      <div class="portal-card">
+        <img src="assets/fool.png" alt="">
+        <div class="foil"></div>
+      </div>
+      <span class="portal-card-index">Arcana 00</span>
+    </div>
+    <p class="portal-note">Âm thanh có thể được tắt bất kỳ lúc nào</p>
+  </section>
+
+  <header class="site-header">
+    <button class="brand" data-view="home" aria-label="Về Đài quan sát">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Galaxy Tarot</span>
+    </button>
+    <div class="header-status" aria-hidden="true">
+      <span class="status-dot"></span>
+      <span>Observatory online</span>
+    </div>
+    <button class="sound-control icon-button" id="sound-btn" aria-label="Bật âm thanh" aria-pressed="false">
+      <i class="ph ph-speaker-slash" aria-hidden="true"></i>
+    </button>
+  </header>
+
+  <nav class="dock" aria-label="Điều hướng chính">
+    <button class="dock-item active" data-view="home">
+      <span class="dock-index">01</span>
+      <span>Quan sát</span>
+    </button>
+    <button class="dock-item" data-view="spread">
+      <span class="dock-index">02</span>
+      <span>Nghi lễ</span>
+    </button>
+    <button class="dock-item" data-view="gallery">
+      <span class="dock-index">03</span>
+      <span>Atlas</span>
+    </button>
+  </nav>
+
+  <main id="app-main">
+    <section class="view active observatory-view" id="home-section" aria-labelledby="observatory-title">
+      <div class="section-grid">
+        <div class="observatory-copy">
+          <p class="eyebrow">The celestial observatory</p>
+          <div class="title-mask">
+            <h2 id="observatory-title">Một lá bài.<br><em>Một quỹ đạo.</em></h2>
+          </div>
+          <p class="section-lede">Di chuyển qua 22 nguyên mẫu của Major Arcana. Mỗi lá là một điểm quan sát khác nhau dành cho cùng một bầu trời nội tâm.</p>
+          <button class="text-link" id="open-active-card">
+            <span>Đọc tín hiệu của lá bài</span>
+            <i class="ph ph-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="focus-stage" id="focus-stage">
+          <div class="focus-orbit focus-orbit-a" aria-hidden="true"></div>
+          <div class="focus-orbit focus-orbit-b" aria-hidden="true"></div>
+          <div class="focus-card-mount"></div>
+          <div class="focus-coordinate">
+            <span id="focus-number">00</span>
+            <span id="focus-element">Khí</span>
+          </div>
+        </div>
+
+        <aside class="focus-caption" aria-live="polite">
+          <span class="caption-index" id="caption-index">00 / 21</span>
+          <h3 id="caption-title">Chàng Khờ</h3>
+          <p id="caption-name">The Fool</p>
+        </aside>
+      </div>
+
+      <div class="arc-rail" id="arc-rail" aria-label="Chọn lá bài">
+        <div class="arc-track"></div>
+      </div>
+      <div class="gesture-hint" aria-hidden="true">
+        <i class="ph ph-arrows-left-right"></i>
+        <span>Kéo hoặc cuộn để đổi quỹ đạo</span>
+      </div>
+    </section>
+
+    <section class="view ritual-view" id="spread-section" aria-labelledby="ritual-title">
+      <div class="ritual-shell">
+        <header class="ritual-header">
+          <div>
+            <p class="eyebrow">Past / Present / Future</p>
+            <h2 id="ritual-title">Nghi lễ<br><em>ba thiên thể</em></h2>
+          </div>
+          <div class="ritual-progress" aria-label="Tiến trình nghi lễ">
+            <span class="progress-step active" data-step="1">01</span>
+            <span class="progress-line"><i></i></span>
+            <span class="progress-step" data-step="2">02</span>
+            <span class="progress-line"><i></i></span>
+            <span class="progress-step" data-step="3">03</span>
+          </div>
+        </header>
+
+        <div class="ritual-panel intention-panel" id="intention-panel">
+          <div class="panel-index">01 / Đặt ý niệm</div>
+          <label for="intention-input">Bạn muốn nhìn rõ điều gì?</label>
+          <div class="intention-field">
+            <input id="intention-input" maxlength="120" placeholder="Viết một câu hỏi hoặc giữ nó trong tâm trí...">
+            <span class="input-count">0 / 120</span>
+          </div>
+          <div class="intention-suggestions" aria-label="Gợi ý câu hỏi">
+            <button data-prompt="Điều gì đang cần sự chú ý của tôi?">Sự chú ý</button>
+            <button data-prompt="Tôi cần buông bỏ điều gì để tiến về phía trước?">Buông bỏ</button>
+            <button data-prompt="Nguồn lực nào đang ở bên tôi?">Nguồn lực</button>
+          </div>
+          <button class="primary-action magnetic" id="begin-ritual">
+            <span>Mở vòng bài</span>
+            <i class="ph ph-sparkle" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="ritual-panel selection-panel" id="selection-panel" hidden>
+          <div class="panel-index">02 / Chọn ba lá</div>
+          <p class="selection-instruction">Đừng cố tìm lá bài hoàn hảo. Hãy chọn ba điểm sáng đầu tiên giữ ánh nhìn của bạn.</p>
+          <div class="ritual-deck" id="ritual-deck"></div>
+          <div class="selection-count"><span id="selection-count">0</span> / 3 đã chọn</div>
+        </div>
+
+        <div class="ritual-panel reading-panel" id="reading-panel" hidden>
+          <div class="panel-index">03 / Bản đồ hiện tại</div>
+          <p class="reading-question" id="reading-question"></p>
+          <div class="reading-cards" id="reading-cards"></div>
+          <button class="text-link" id="reset-ritual">
+            <span>Bắt đầu một nghi lễ mới</span>
+            <i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view atlas-view" id="gallery-section" aria-labelledby="atlas-title">
+      <div class="atlas-header">
+        <div>
+          <p class="eyebrow">Archive / Major Arcana</p>
+          <h2 id="atlas-title">Celestial<br><em>Atlas</em></h2>
+        </div>
+        <p>Hai mươi hai nguyên mẫu, được đánh chỉ mục như những thiên thể trong một hệ thống sống.</p>
+      </div>
+
+      <div class="atlas-tools">
+        <label class="atlas-search" for="search-input">
+          <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+          <span class="sr-only">Tìm lá bài</span>
+          <input id="search-input" type="search" placeholder="Tìm theo tên lá bài">
+        </label>
+        <div class="atlas-filters" aria-label="Lọc theo nguyên tố">
+          <button class="filter-button active" data-filter="all">Tất cả</button>
+          <button class="filter-button" data-filter="Khí">Khí</button>
+          <button class="filter-button" data-filter="Nước">Nước</button>
+          <button class="filter-button" data-filter="Lửa">Lửa</button>
+          <button class="filter-button" data-filter="Đất">Đất</button>
+        </div>
+      </div>
+
+      <div class="atlas-layout">
+        <div class="atlas-preview" aria-hidden="true">
+          <div class="atlas-preview-mount"></div>
+          <div class="preview-meta">
+            <span id="preview-index">00</span>
+            <span id="preview-astrology">Uranus</span>
+          </div>
+        </div>
+        <div class="atlas-list" id="atlas-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="card-dialog" id="card-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" hidden>
+    <div class="dialog-backdrop" data-close-dialog></div>
+    <div class="dialog-panel">
+      <button class="dialog-close icon-button" data-close-dialog aria-label="Đóng chi tiết lá bài">
+        <i class="ph ph-x" aria-hidden="true"></i>
+      </button>
+      <div class="dialog-visual">
+        <div class="dialog-card-mount"></div>
+        <span class="dialog-coordinate">Object <b id="dialog-object">00</b></span>
+      </div>
+      <article class="dialog-content">
+        <p class="eyebrow" id="dialog-kicker">Major Arcana / 00</p>
+        <h2 id="dialog-title">Chàng Khờ</h2>
+        <p class="dialog-en" id="dialog-name">The Fool</p>
+        <div class="dialog-meta">
+          <div><span>Nguyên tố</span><strong id="dialog-element">Khí</strong></div>
+          <div><span>Chủ quản</span><strong id="dialog-astrology">Uranus</strong></div>
+        </div>
+        <div class="dialog-keywords" id="dialog-keywords"></div>
+        <div class="meaning upright">
+          <span>01 / Khi xuôi</span>
+          <p id="dialog-upright"></p>
+        </div>
+        <div class="meaning reversed">
+          <span>02 / Khi ngược</span>
+          <p id="dialog-reversed"></p>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="transition-veil" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
